@@ -1,5 +1,5 @@
 import { useContext, useMemo } from 'react';
-import { FinanceContext } from '../context/FinanceContext';
+import { FinanceContext } from '../context/financeContext.js';
 import { useTransactions } from './useTransactions';
 
 export const useBudget = () => {

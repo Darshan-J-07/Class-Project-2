@@ -1,7 +1,6 @@
 
-import React, { createContext, useState, useEffect } from 'react';
-
-export const FinanceContext = createContext();
+import React, { useState, useEffect } from 'react';
+import { FinanceContext } from './financeContext.js';
 
 export const FinanceProvider = ({ children }) => {
   const [transactions, setTransactions] = useState(() => {

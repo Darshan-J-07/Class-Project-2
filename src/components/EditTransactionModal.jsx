@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -40,7 +40,7 @@ const EditTransactionModal = ({ transaction, onClose }) => {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     reset,
     formState: { errors },
@@ -63,7 +63,7 @@ const EditTransactionModal = ({ transaction, onClose }) => {
     }
   }, [transaction, reset]);
 
-  const currentType = watch('type');
+  const currentType = useWatch({ control, name: 'type' });
 
   const onSubmit = (data) => {
     updateTransaction({
