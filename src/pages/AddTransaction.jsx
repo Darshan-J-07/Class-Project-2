@@ -1,5 +1,5 @@
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { v4 as uuidv4 } from 'uuid';
@@ -25,11 +25,11 @@ const schema = yup.object({
 const AddTransaction = () => {
   const { addTransaction } = useTransactions();
   const navigate = useNavigate();
-  const { register, handleSubmit, watch, setValue, formState:{ errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, control, setValue, formState:{ errors, isSubmitting } } = useForm({
     resolver: yupResolver(schema),
     defaultValues: { type:'expense', recurring:false, date: new Date().toISOString().split('T')[0] },
   });
-  const type = watch('type');
+  const type = useWatch({ control, name: 'type' });
 
   const onSubmit = (data) => {
     addTransaction({ ...data, id: uuidv4(), date: new Date(data.date).toISOString() });
