@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated local check output
+build_result.txt
+eslint.json
+eslint.txt
+lint.json
+lint_output.txt
